@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>SC Studio</title>
+<meta name="theme-color" content="#0a1a55">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <button id="bMenu" title="File menu">Menu</button>
+    <div id="title"><b>SC STUDIO</b><span id="fileName">no file</span></div>
+    <button id="bUndo" title="Undo">↶</button>
+    <button id="bRedo" title="Redo">↷</button>
+    <button id="bSave" title="Save .sc">Save</button>
+  </header>
+
+  <section id="stageWrap">
+    <canvas id="stage"></canvas>
+    <div id="stageTools">
+      <button id="tSel" class="on" title="Select / transform">↖</button>
+      <button id="tHand" title="Pan"><img src="ui/ico_hand.png" alt=""></button>
+      <button id="tFit" title="Zoom to fit">⤢</button>
+      <button id="tIn">＋</button>
+      <button id="tOut">−</button>
+      <button id="tGrid" class="on" title="Grid">▦</button>
+      <button id="tOnion" title="Onion skin">◐</button>
+      <button id="tLock" class="on" title="Keep proportions on corner handles"><img src="ui/ico_lock.png" alt=""></button>
+      <button id="tAll" title="Apply edits to all frames">∞</button>
+    </div>
+    <div id="stageInfo"></div>
+  </section>
+
+  <nav id="tabs">
+    <button data-tab="timeline" class="on"><img src="ui/ico_film.png" alt=""><span>Timeline</span></button>
+    <button data-tab="library"><img src="ui/ico_podium.png" alt=""><span>Library</span></button>
+    <button data-tab="props"><img src="ui/ico_gear.png" alt=""><span>Properties</span></button>
+    <button data-tab="atlas"><img src="ui/ico_star.png" alt=""><span>Images</span></button>
+    <button data-tab="tools"><img src="ui/ico_key.png" alt=""><span>Tools</span></button>
+  </nav>
+
+  <section class="panel" id="p-timeline" data-area="tl">
+    <div class="bar">
+      <button id="pFirst">⏮</button><button id="pPrev">◀</button><button id="pPlay" class="accent">▶</button><button id="pNext">▶|</button><button id="pLast">⏭</button>
+      <span id="frameInfo">–</span>
+      <span class="sp"></span>
+      <button id="fDup" title="Insert a copy of this frame after it">＋Frame</button>
+      <button id="fDel" title="Delete this frame">−Frame</button>
+      <button id="fMore">More ▾</button>
+    </div>
+    <div id="tlScroll"><table id="tl"></table></div>
+  </section>
+
+  <section class="panel" id="p-library" data-area="lib">
+    <div class="bar">
+      <input id="libSearch" type="search" placeholder="Search id / name">
+      <select id="libFilter"><option value="all">All</option><option value="mc">Movieclips</option><option value="shape">Sprites</option><option value="text">Text</option><option value="named">Exported</option></select>
+      <button id="libNew">＋ Clip</button>
+    </div>
+    <div id="libList"></div>
+    <div class="bar" id="libActions"></div>
+  </section>
+
+  <section class="panel" id="p-props" data-area="side"><div id="propsBody"></div></section>
+
+  <section class="panel" id="p-atlas" data-area="side">
+    <div class="bar" id="atlasBar"></div>
+    <div id="atlasWrap"><canvas id="atlas"></canvas></div>
+    <div id="atlasInfo"></div>
+  </section>
+
+  <section class="panel" id="p-tools" data-area="side"><div id="toolsBody"></div></section>
+</div>
+
+<div id="sheet" class="modal"><div class="card" id="sheetBody"></div></div>
+<div id="dlg" class="modal"><div class="card" id="dlgBody"></div></div>
+<div id="busy" class="modal"><div class="card"><div class="spin"></div><div id="busyMsg">Working…</div></div></div>
+<div id="toast"></div>
+<input id="fileIn" type="file" multiple hidden>
+<input id="pngIn" type="file" accept="image/png,image/*" multiple hidden>
+
+
+<div id="home">
+  <div class="hero"><img src="ui/app_icon.jpg" alt=""><h1>SC STUDIO</h1><p>Edit Supercell .sc files: movieclips, sprites and textures</p></div>
+  <div class="acts">
+    <button class="bs y" id="hOpen"><img src="ui/ico_key.png" alt="">Open .sc file</button>
+    <button class="bs b" id="hDemo"><img src="ui/ico_star.png" alt="">Load demo</button>
+    <button class="bs d" id="hContinue" style="display:none">Continue editing</button>
+    <button class="bs d" id="hHelp">Help</button>
+  </div>
+  <div class="badges"><img src="ui/badge_bronze.png" alt=""><img src="ui/badge_orange.png" alt=""><img src="ui/badge_purple.png" alt=""><img src="ui/badge_gold.png" alt=""><img src="ui/badge_cyan.png" alt=""></div>
+  <div class="ver">Keep a backup of your original files</div>
+</div>
+
+<div id="splash">
+  <div class="rays"></div><div class="glow"></div>
+  <img class="bolt b3" src="ui/bolt_purple.png" alt=""><img class="bolt b2" src="ui/bolt_cyan.png" alt=""><img class="bolt b1" src="ui/bolt_yellow.png" alt="">
+  <div class="stack">
+    <img class="logo" src="ui/logo_primo.png" alt="Primo Team">
+    <div class="pres">PRESENTS</div>
+    <div class="app"><img src="ui/app_icon.jpg" alt=""><b>SC STUDIO</b></div>
+  </div>
+  <div class="load"><i></i></div>
+</div>
+
+<script src="fzstd.js"></script>
+<script src="sc.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+<script src="app2.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
